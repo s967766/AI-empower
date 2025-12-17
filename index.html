@@ -12,38 +12,61 @@
     
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <script src="https://unpkg.com/lucide-react@0.263.1/dist/umd/lucide-react.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        body { background-color: #f1f5f9; }
+        body { background-color: #f1f5f9; font-family: sans-serif; }
+        /* 避免載入時閃爍 */
+        #root:empty::before {
+            content: "正在載入應用程式...";
+            display: block;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
     </style>
 </head>
 <body>
     <div id="root"></div>
 
     <script type="text/babel">
-        // --- 這裡開始是環境設定 (取代原本的 import) ---
+        // --- 修正區域開始 ---
         const { useState, useEffect } = React;
         
-        // 從全局變數 lucideReact 中獲取圖示
-        const { 
-            BookOpen, 
-            Calculator, 
-            CheckSquare, 
-            Calendar, 
-            Info, 
-            PieChart, 
-            School, 
-            Users, 
-            Monitor, 
-            Cpu, 
-            FileText,
-            AlertCircle,
-            ChevronRight,
-            Download
-        } = lucideReact;
+        // 修正：在瀏覽器 CDN 環境下，變數名稱通常是 window.lucide
+        const lucideIcons = window.lucide || {};
+        
+        // 安全獲取圖示 (如果找不到圖示，回傳一個空的佔位符，防止白畫面)
+        const getIcon = (name) => {
+            const Icon = lucideIcons[name];
+            return Icon ? Icon : (props) => <span style={{fontSize:'12px', color:'gray'}}>[Icon]</span>;
+        };
 
-        // --- 以下是你原本的 Gemini 代碼 (我原封不動貼在這裡) ---
+        // 重新定義圖示變數，確保不報錯
+        const BookOpen = getIcon('BookOpen');
+        const Calculator = getIcon('Calculator');
+        const CheckSquare = getIcon('CheckSquare');
+        const Calendar = getIcon('Calendar');
+        const Info = getIcon('Info');
+        const PieChart = getIcon('PieChart');
+        const School = getIcon('School');
+        const Users = getIcon('Users');
+        const Monitor = getIcon('Monitor');
+        const Cpu = getIcon('Cpu');
+        const FileText = getIcon('FileText');
+        const AlertCircle = getIcon('AlertCircle');
+        const ChevronRight = getIcon('ChevronRight');
+        const Download = getIcon('Download');
+
+        // 自動建立圖示渲染效果
+        // Lucide 在瀏覽器直接運作需要這個指令
+        setTimeout(() => {
+            if(window.lucide && window.lucide.createIcons) {
+                window.lucide.createIcons();
+            }
+        }, 100);
+
+        // --- 修正區域結束，以下是原本的 App 邏輯 ---
 
         // --- Components ---
 
